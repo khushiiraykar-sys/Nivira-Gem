@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette */
+  --color-midnight-navy: #111D35;
+  --color-antique-champagne: #B99A67;
+  --color-warm-ivory: #F4F0E8;
+  --color-obsidian-brown: #29251F;
+
+  --color-light-primary: #111D35;
+  --color-light-on-primary: #F4F0E8;
+  --color-light-secondary: #745A2D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-surface: #F4F0E8;
+  --color-light-surface-container-low: #FEFCF8;
+  --color-light-surface-container: #EAE1D8;
+  --color-light-surface-container-high: #E6E2DA;
+  --color-light-on-surface: #29251F;
+  --color-light-on-surface-variant: #4B463F;
+  --color-light-outline: #7C766E;
+  --color-light-outline-variant: #CDC5BC;
+
+  --color-dark-primary: #E3C28B;
+  --color-dark-on-primary: #111D35;
+  --color-dark-surface: #111D35;
+  --color-dark-surface-container: #253049;
+  --color-dark-on-surface: #F4F0E8;
+  --color-dark-on-surface-variant: #CDC5BC;
+  --color-dark-outline: #8590AE;
+
+  /* Font families */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lato", system-ui, -apple-system, sans-serif;
+  --font-label: "Lato", system-ui, -apple-system, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+
+  /* Border radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Spacing tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Typography scale */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -0.5px;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.25px;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.15px;
+
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0.1px;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0.15px;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 1.2px;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.6px;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: #F4F0E8;
+    color: #29251F;
+    font-family: "Lato", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Optical legibility adjustments for light text on dark midnight navy surfaces */
+  .dark-band {
+    letter-spacing: 0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes nivira-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nivira-enter {
+  animation: nivira-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nivira-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-nivira-modal {
+  animation: nivira-modal-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 500;
+  line-height: 0.85;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: #111D35;
+}
